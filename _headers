@@ -1,0 +1,6 @@
+/sw.js
+  Cache-Control: no-cache
+/vendor/mediapipe/vision_bundle.mjs
+  Content-Type: text/javascript; charset=utf-8
+/vendor/mediapipe/wasm/vision_wasm_internal.wasm
+  Content-Type: application/wasm

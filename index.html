@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Camera">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<title>Camera</title>
+</head>
+<body>
+<main id="camera">
+  <header class="top">
+    <span id="flash" class="icon">
+      <svg viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </span>
+    <span id="secret" class="chevron"><svg viewBox="0 0 24 24"><path d="m7 14 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="5.5" stroke-width="1.5"/><circle cx="12" cy="12" r="9.5" stroke-width="1.5" stroke-dasharray="1 2.2"/></svg>
+    </span>
+  </header>
+  <section id="viewfinder">
+    <video id="video" playsinline autoplay muted></video>
+    <div id="blink"></div>
+    <div class="zoom"><span>.5</span><span class="on">1×</span><span>2</span></div>
+    <p id="notice" hidden></p>
+  </section>
+  <nav id="modes"><span>CINEMATIC</span><span>VIDEO</span><span class="on">PHOTO</span><span>PORTRAIT</span><span>PANO</span></nav>
+  <footer class="bottom">
+    <button id="thumb" aria-label="Ảnh vừa chụp"></button>
+    <button id="shutter" aria-label="Chụp"></button>
+    <button id="flip" aria-label="Đổi camera">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 9.5A8 8 0 0 0 5 8"/><path d="M4.5 14.5A8 8 0 0 0 19 16"/><path d="m5 4.5V8h3.5"/><path d="M19 19.5V16h-3.5"/></svg>
+    </button>
+  </footer>
+</main>
+
+<section id="viewer" hidden>
+  <header><button id="back" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="stamp"></div><span></span></header>
+  <div id="photoStage"><img id="photo" alt="Ảnh vừa chụp" draggable="false"></div>
+  <footer>
+    <button id="share" aria-label="Chia sẻ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m8 6.5 4-4 4 4"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17.5 10H16"/></svg></button>
+    <button id="trash" aria-label="Xoá"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16"/><path d="M9 6.5V4h6v2.5"/><path d="m6 6.5 1 14h10l1-14"/><path d="M10 10.5v6M14 10.5v6"/></svg></button>
+  </footer>
+</section>
+
+<section id="settings" hidden>
+  <header><h1>Cài đặt bí mật</h1><button id="done">Xong</button></header>
+  <div class="body">
+    <h2>Lá bài sẽ hiện trong ảnh</h2>
+    <div class="pick">
+      <img id="preview" alt="">
+      <div>
+        <div id="suits" class="keys"></div>
+        <div id="ranks" class="keys"></div>
+      </div>
+    </div>
+    <label class="row file">Dùng ảnh lá bài của riêng bạn (chụp thẳng mặt lá bài, cắt sát mép)<input id="custom" type="file" accept="image/*"></label>
+    <button id="clear" class="link" hidden>Bỏ ảnh riêng, dùng lại bộ bài có sẵn</button>
+
+    <h2>Tinh chỉnh</h2>
+    <label class="row">Kích thước lá bài <output id="sizeOut"></output><input id="size" type="range" min="60" max="160" step="1"></label>
+    <label class="row">Xoay lá bài <output id="rotateOut"></output><input id="rotate" type="range" min="-90" max="90" step="1"></label>
+    <label class="row">Độ sáng lá bài (100% = tự khớp theo ảnh) <output id="gainOut"></output><input id="gain" type="range" min="70" max="130" step="1"></label>
+    <label class="row">Độ sâu kẹp lá bài <output id="gripOut"></output><input id="grip" type="range" min="0" max="60" step="1"></label>
+    <div class="row">Ngón tay nằm phía trước lá bài
+      <div id="front" class="keys seg"><button data-v="auto">Tự động</button><button data-v="thumb">Ngón cái</button><button data-v="index">Ngón trỏ</button></div>
+    </div>
+    <button id="reset" class="link">Đặt lại tinh chỉnh về mặc định</button>
+    <label class="row file">Thử nhanh với một ảnh có sẵn trong máy<input id="sample" type="file" accept="image/*"></label>
+
+    <h2>Cách diễn</h2>
+    <ol>
+      <li>Chọn sẵn lá bài ở trên rồi bấm <b>Xong</b>. Muốn mở lại bảng này: <b>nhấn giữ</b> dòng chữ <b>VIDEO · PHOTO · PORTRAIT</b> khoảng 1 giây, hoặc <b>chạm nhanh 3 lần</b> vào nút mũi tên tròn ở giữa cạnh trên.</li>
+      <li>Force lá bài cho khán giả, cất lá bài đi, rồi nhờ họ giơ tay “cầm” lá bài vô hình bằng <b>ngón cái và ngón trỏ</b>, đưa bàn tay về phía máy.</li>
+      <li>Khi biểu tượng <b>tia chớp</b> ở góc trên bên trái chuyển <b>màu vàng</b> là máy đã thấy bàn tay đang “cầm bài”. Bấm chụp.</li>
+      <li>Bấm vào ảnh thu nhỏ ở góc dưới bên trái để xem. Chạm đúp để phóng to hoặc về cỡ ban đầu; tách hoặc chụm hai ngón để chỉnh mức zoom. Khi ảnh đang phóng to, kéo một ngón để xem vùng khác. Nút chia sẻ để lưu ảnh về máy.</li>
+    </ol>
+    <p class="hint">Mẹo: tay nên đủ sáng và thấy rõ cả bàn tay; chụp gần hay xa lá bài đều tự co giãn theo bàn tay. Màu và độ nét của lá bài tự khớp theo ảnh. Mu bàn tay hướng về máy thì các ngón tay che lá bài, lòng bàn tay hướng về máy thì ngón cái đè lên lá bài. Nếu tia chớp chưa vàng thì ảnh chụp ra sẽ là ảnh bình thường, không có lá bài.</p>
+  </div>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
